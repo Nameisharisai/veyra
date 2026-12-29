@@ -14,7 +14,7 @@ jobs:
       fail-fast: false
       matrix:
         python: ["3.9", "3.12", "3.13"]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # Python 3.9 is unavailable on Ubuntu 26.04
     timeout-minutes: 10
     env:
       OPENBLAS_NUM_THREADS: "1"
