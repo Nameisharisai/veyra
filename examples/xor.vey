@@ -1,0 +1,27 @@
+# Each label selects one of two classes, equal [1, 0] or different [0, 1].
+let bits = [[0, 0], [0, 1], [1, 0], [1, 1]]
+let labels = [[1, 0], [0, 1], [0, 1], [1, 0]]
+
+param w1: [2, 8] = randn(2, 8) * 0.7
+param b1: [8] = zeros(8)
+param w2: [8, 2] = randn(8, 2) * 0.5
+param b2: [2] = zeros(2)
+
+fn logits(x) {
+    let hidden = tanh(x @ w1 + b1)
+    return hidden @ w2 + b2
+}
+
+for epoch in 0..200 {
+    let loss = cross_entropy(logits(bits), labels)
+    if epoch % 50 == 0 {
+        print("Epoch", epoch, "loss", loss)
+    }
+    step loss by 0.5
+}
+
+let scores = logits(bits)
+let classes = argmax(scores)
+print("Final loss", cross_entropy(scores, labels))
+print("Classes", classes)
+assert(mse(classes, [0, 1, 1, 0]) == 0, "The model missed an XOR case")

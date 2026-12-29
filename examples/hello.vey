@@ -1,0 +1,12 @@
+# One function works on a single number or an entire vector.
+fn energy(x) {
+    return sum(x * x)
+}
+
+print("Hello, Veyra!")
+print("Slope at 3", grad(energy, 3))
+
+let point = [2, -3, 0.5]
+let direction = grad(energy, point)
+print("Gradient", direction)
+assert(mse(direction, [4, -6, 1]) < 1e-12)

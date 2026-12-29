@@ -1,0 +1,21 @@
+# Each row holds a sensor ID, a baseline temperature and a new reading.
+let samples = csv("sensors.csv")
+let ids = column(samples, 0)
+let baseline = column(samples, 1)
+let current = column(samples, 2)
+
+# Use only the baseline to estimate the center and spread.
+let center = mean(baseline)
+let spread = sqrt(mean((baseline - center) ** 2))
+assert(spread > 0, "The baseline needs some variation")
+
+# Report readings more than three baseline standard deviations away.
+let z = (current - center) / spread
+var flagged = 0
+for i in 0..len(z) {
+    if abs(z[i]) > 3 {
+        print("Check sensor", ids[i])
+        flagged = flagged + 1
+    }
+}
+print("Flagged", flagged)

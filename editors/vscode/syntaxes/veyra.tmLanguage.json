@@ -1,0 +1,72 @@
+{
+  "name": "Veyra",
+  "scopeName": "source.veyra",
+  "patterns": [
+    { "name": "comment.line.number-sign.veyra", "match": "#.*$" },
+    {
+      "name": "string.quoted.double.veyra",
+      "begin": "\"",
+      "end": "\"|$",
+      "patterns": [{ "include": "#escapes" }]
+    },
+    {
+      "name": "string.quoted.single.veyra",
+      "begin": "'",
+      "end": "'|$",
+      "patterns": [{ "include": "#escapes" }]
+    },
+    {
+      "match": "\\b(fn)\\s+([A-Za-z_][A-Za-z_0-9]*)",
+      "captures": {
+        "1": { "name": "storage.type.function.veyra" },
+        "2": { "name": "entity.name.function.veyra" }
+      }
+    },
+    {
+      "match": "\\b(let|var|param)\\s+([A-Za-z_][A-Za-z_0-9]*)",
+      "captures": {
+        "1": { "name": "storage.type.veyra" },
+        "2": { "name": "variable.other.definition.veyra" }
+      }
+    },
+    {
+      "match": "\\b(using)\\s+(adam|sgd)\\b",
+      "captures": {
+        "1": { "name": "keyword.control.veyra" },
+        "2": { "name": "support.constant.optimizer.veyra" }
+      }
+    },
+    { "name": "storage.type.veyra", "match": "\\b(fn|let|var|param)\\b" },
+    { "name": "keyword.control.veyra", "match": "\\b(return|if|else|for|in|step|by|using)\\b" },
+    { "name": "constant.language.boolean.veyra", "match": "\\b(true|false)\\b" },
+    { "name": "keyword.operator.logical.veyra", "match": "\\b(and|or|not)\\b" },
+    {
+      "name": "constant.numeric.veyra",
+      "match": "(?<![A-Za-z_0-9])(?:[0-9]+(?:\\.(?!\\.)[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?(?![A-Za-z_0-9])"
+    },
+    { "name": "keyword.operator.range.veyra", "match": "\\.\\." },
+    { "name": "keyword.operator.comparison.veyra", "match": "==|!=|<=|>=|<|>" },
+    { "name": "keyword.operator.assignment.veyra", "match": "=" },
+    { "name": "keyword.operator.arithmetic.veyra", "match": "\\*\\*|[-+*/%@]" },
+    {
+      "name": "support.function.veyra",
+      "match": "\\b(abs|arange|argmax|assert|causal_attention|column|concat|cos|cross_entropy|csv|decode|detach|embedding|encode|exp|grad|layer_norm|len|log|mean|mse|one_hot|ones|print|randint|randn|read_text|relu|reshape|sample|shape|sigmoid|sin|slice|softmax|sqrt|sum|tanh|token_loss|transpose|windows|zeros)\\b"
+    },
+    { "name": "entity.name.function.call.veyra", "match": "\\b[A-Za-z_][A-Za-z_0-9]*(?=\\s*\\()" },
+    { "name": "punctuation.section.block.begin.veyra", "match": "\\{" },
+    { "name": "punctuation.section.block.end.veyra", "match": "\\}" },
+    { "name": "punctuation.section.brackets.begin.veyra", "match": "\\[" },
+    { "name": "punctuation.section.brackets.end.veyra", "match": "\\]" },
+    { "name": "punctuation.section.parens.begin.veyra", "match": "\\(" },
+    { "name": "punctuation.section.parens.end.veyra", "match": "\\)" },
+    { "name": "punctuation.separator.veyra", "match": "[,:;]" }
+  ],
+  "repository": {
+    "escapes": {
+      "patterns": [
+        { "name": "constant.character.escape.veyra", "match": "\\\\[nrt'\"\\\\]" },
+        { "name": "invalid.illegal.escape.veyra", "match": "\\\\." }
+      ]
+    }
+  }
+}

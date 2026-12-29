@@ -1,0 +1,38 @@
+{
+  "name": "language-veyra",
+  "displayName": "Veyra",
+  "description": "Veyra syntax highlighting, bracket matching, comments and training snippets.",
+  "version": "0.2.0",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/moitrasayan007/veyra.git",
+    "directory": "editors/vscode"
+  },
+  "publisher": "veyra",
+  "engines": { "vscode": "^1.75.0" },
+  "categories": ["Programming Languages", "Snippets"],
+  "contributes": {
+    "languages": [
+      {
+        "id": "veyra",
+        "aliases": ["Veyra", "veyra"],
+        "extensions": [".vey"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "veyra",
+        "scopeName": "source.veyra",
+        "path": "./syntaxes/veyra.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "veyra",
+        "path": "./snippets/veyra.json"
+      }
+    ]
+  }
+}

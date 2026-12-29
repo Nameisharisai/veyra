@@ -1,0 +1,61 @@
+# Learn three interleaved spirals from noisy, two-dimensional coordinates.
+let n = 64
+let turn = 2 * 3.141592653589793
+
+fn arm(t, phase) {
+    let radius = 0.1 + 0.9 * t
+    let angle = 5 * t + phase + 0.18 * randn(n)
+    let xy = transpose([radius * cos(angle), radius * sin(angle)])
+    return xy + 0.01 * randn(n, 2)
+}
+
+fn sample_spirals(offset) {
+    let t = (arange(n) + offset) / n
+    let a = arm(t, 0)
+    let b = arm(t, turn / 3)
+    let c = arm(t, 2 * turn / 3)
+    return concat(concat(a, b), c)
+}
+
+# Rows come in three blocks, one per arm. Each output selects its block.
+let train = sample_spirals(0.25)
+let yes = ones(n)
+let no = zeros(n)
+let a_labels = transpose([yes, no, no])
+let b_labels = transpose([no, yes, no])
+let c_labels = transpose([no, no, yes])
+let labels = concat(concat(a_labels, b_labels), c_labels)
+
+param w1: [2, 16] = 0.7 * randn(2, 16)
+param b1: [16] = zeros(16)
+param w2: [16, 16] = 0.2 * randn(16, 16)
+param b2: [16] = zeros(16)
+param w3: [16, 3] = 0.2 * randn(16, 3)
+param b3: [3] = zeros(3)
+
+fn classify(x) {
+    let h1 = tanh(x @ w1 + b1)
+    let h2 = tanh(h1 @ w2 + b2)
+    return h2 @ w3 + b3
+}
+
+for epoch in 0..120 {
+    let loss = cross_entropy(classify(train), labels)
+    if epoch % 30 == 0 {
+        print("Epoch", epoch, "training loss", loss)
+    }
+    step loss by 0.03 using adam
+}
+
+# Draw test points after training, at different radii and with fresh noise.
+let test = sample_spirals(0.75)
+let predicted = argmax(classify(test))
+let expected = argmax(labels)
+var correct = 0
+for i in 0..len(test) {
+    if predicted[i] == expected[i] {
+        correct = correct + 1
+    }
+}
+print("Correct", correct, "of", len(test))
+print("Test accuracy (%)", 100 * correct / len(test))

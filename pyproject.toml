@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "veyra-lang"
+version = "0.2.0"
+description = "A programming language for machine learning with built-in automatic differentiation"
+authors = [{name = "Sayan Kumar Moitra"}]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.23,<3"]
+
+[project.scripts]
+veyra = "veyra.__main__:main"
+
+[tool.setuptools]
+packages = ["veyra"]
+
+[project.urls]
+Repository = "https://github.com/moitrasayan007/veyra"
+Issues = "https://github.com/moitrasayan007/veyra/issues"
+Documentation = "https://github.com/moitrasayan007/veyra/tree/main/docs"

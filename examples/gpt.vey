@@ -1,0 +1,70 @@
+# A character decoder with two causal transformer blocks and 1,000,000 weights.
+let alphabet = "abcdefghijklmnopqrstuvwxyz \n"
+let context = 16
+let width = 200
+let heads = 4
+let hidden = 832
+let vocab = len(alphabet)
+
+param tokens = 0.02 * randn(vocab, width)
+param positions = 0.01 * randn(context, width)
+param q1 = 0.02 * randn(width, width)
+param k1 = 0.02 * randn(width, width)
+param v1 = 0.02 * randn(width, width)
+param out1 = 0.01 * randn(width, width)
+param up1 = 0.02 * randn(width, hidden)
+param down1 = 0.01 * randn(hidden, width)
+param q2 = 0.02 * randn(width, width)
+param k2 = 0.02 * randn(width, width)
+param v2 = 0.02 * randn(width, width)
+param out2 = 0.01 * randn(width, width)
+param up2 = 0.02 * randn(width, hidden)
+param down2 = 0.01 * randn(hidden, width)
+param readout = 0.02 * randn(width, vocab)
+
+# Flatten batch and time for linear layers. Attention keeps them separate.
+fn block(x, batch, wq, wk, wv, wo, up, down) {
+    let z = layer_norm(x)
+    let q = reshape(z @ wq, batch, context, width)
+    let k = reshape(z @ wk, batch, context, width)
+    let v = reshape(z @ wv, batch, context, width)
+    let mixed = causal_attention(q, k, v, heads)
+    let h = x + reshape(mixed, batch * context, width) @ wo
+    return h + relu(layer_norm(h) @ up) @ down
+}
+
+fn forward(ids) {
+    let batch = len(ids)
+    let x = embedding(tokens, ids) + positions
+    let flat = reshape(x, batch * context, width)
+    let a = block(flat, batch, q1, k1, v1, out1, up1, down1)
+    let b = block(a, batch, q2, k2, v2, out2, up2, down2)
+    return reshape(layer_norm(b) @ readout, batch, context, vocab)
+}
+
+# Reserve the last paragraph for evaluation before sampling any windows.
+let ids = encode(read_text("corpus.txt"), alphabet)
+let split = len(ids) - 257
+let train = slice(ids, 0, split)
+let valid = slice(ids, split, len(ids))
+
+fn loss_at(data, starts) {
+    let inputs = windows(data, starts, context)
+    let targets = windows(data, starts + 1, context)
+    return token_loss(forward(inputs), targets)
+}
+
+# Evaluate 256 consecutive targets, resetting the context every 16 tokens.
+let offsets = arange(16) * context
+print("Initial validation loss", loss_at(valid, offsets))
+let steps = 240
+for i in 0..steps {
+    let starts = randint(0, len(train) - context, 4)
+    let loss = loss_at(train, starts)
+    let rate = 0.0002 + 0.0008 * (1 + cos(3.14159265 * i / steps))
+    step loss by rate using adam
+    if (i + 1) % 60 == 0 {
+        print("Step", i + 1, "batch loss", loss)
+    }
+}
+print("Final validation loss", loss_at(valid, offsets))

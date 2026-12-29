@@ -1,0 +1,45 @@
+{
+  "Define a function": {
+    "prefix": "fn",
+    "body": [
+      "fn ${1:square}(${2:x}) {",
+      "\treturn $2 * $2$0",
+      "}"
+    ],
+    "description": "Define a function with one argument."
+  },
+  "Initialize a trainable matrix": {
+    "prefix": "param",
+    "body": "param ${1:weights}: [${2:2}, ${3:8}] = randn($2, $3) * ${4:0.1}$0",
+    "description": "Use the same dimensions in a shape contract and a random initializer."
+  },
+  "Update parameters": {
+    "prefix": "step",
+    "body": "step ${1:loss} by ${2:0.01} using ${3|adam,sgd|}$0",
+    "description": "Apply one Adam or SGD update from a scalar loss."
+  },
+  "Iterate over a range": {
+    "prefix": "for",
+    "body": [
+      "for ${1:i} in ${2:0}..${3:10} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Loop from the start up to the exclusive upper bound."
+  },
+  "Train a linear model": {
+    "prefix": "train",
+    "body": [
+      "let x = [-1, 0, 1]",
+      "let y = [-3, 0, 3]",
+      "param ${1:slope}: [] = 0",
+      "",
+      "for epoch in 0..${2:100} {",
+      "\tlet loss = mse(x * $1, y)",
+      "\tstep loss by ${3:0.25} using ${4|sgd,adam|}",
+      "}",
+      "print($1)$0"
+    ],
+    "description": "Fit a slope to three samples and print the learned value."
+  }
+}

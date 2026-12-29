@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite Veyra and its creator when referencing this software."
+title: "Veyra"
+type: software
+authors:
+  - family-names: Moitra
+    given-names: Sayan Kumar
+    website: https://github.com/moitrasayan007
+version: 0.2.0
+license: Apache-2.0
+repository-code: "https://github.com/moitrasayan007/veyra"

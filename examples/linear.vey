@@ -1,0 +1,20 @@
+# Recover a line from five observations.
+let x = [-2, -1, 0, 1, 2]
+let y = [-7, -4, -1, 2, 5]
+
+param slope = 0
+param intercept = 0
+
+fn predict(input) {
+    return input * slope + intercept
+}
+
+for epoch in 0..30 {
+    let loss = mse(predict(x), y)
+    step loss by 0.25
+}
+
+print("Slope", slope)
+print("Intercept", intercept)
+print("Prediction at 4", predict(4))
+assert(abs(predict(4) - 11) < 1e-6, "The fitted line missed the test point")

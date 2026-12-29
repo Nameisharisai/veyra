@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+/weights.json
+.DS_Store
+.env
+.env.*
+/*.json
+*.npz
+*.pt
+*.pth
+*.safetensors
+*.whl
+*.zip

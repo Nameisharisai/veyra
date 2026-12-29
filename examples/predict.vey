@@ -1,0 +1,15 @@
+# Train with xor.vey --save weights.json, then run this with --load weights.json.
+param w1: [2, 8] = zeros(2, 8)
+param b1: [8] = zeros(8)
+param w2: [8, 2] = zeros(8, 2)
+param b2: [2] = zeros(2)
+
+let pair = [1, 0]
+let hidden = tanh(pair @ w1 + b1)
+let probabilities = softmax(hidden @ w2 + b2)
+print("Probability of different bits", probabilities[1])
+if probabilities[0] == probabilities[1] {
+    print("Tie. Load the trained model with --load weights.json")
+} else {
+    print("Class", argmax(probabilities))
+}
