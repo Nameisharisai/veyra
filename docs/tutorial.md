@@ -84,6 +84,45 @@ With the default seed, loss starts around 0.72 and falls to about 0.020 after 20
 
 **Experiment with Adam.** In a copy of the file, replace `step loss by 0.5` with `step loss by 0.03 using adam`. Adam adapts the update using a history of gradients. With the same seed and this learning rate, the final loss is about 0.0011. Compare the printed checkpoints at epochs 50, 100 and 150.
 
+### Exercise: broadcast a bias across a batch
+
+Run the [broadcasting example](../examples/broadcast.vey) from the project root:
+
+```sh
+python -m veyra examples/broadcast.vey
+```
+
+```veyra
+# Add the same three-feature bias to every row in a batch.
+let batch = [[1, 2, 3], [4, 5, 6]]
+let bias = [10, 20, 30]
+let shifted = batch + bias
+
+print("Input shape", shape(batch))
+print("Bias shape", shape(bias))
+print("Output shape", shape(shifted))
+let expected = [[11, 22, 33], [14, 25, 36]]
+assert(mse(shifted, expected) == 0, "Broadcast result differs from expected")
+print("Broadcast check passed")
+```
+
+A batch has two rows and three features. The bias has three numbers, one for
+each feature, not one for each row. Broadcasting aligns its trailing dimension
+with the batch's feature dimension, so it adds the same vector to each row.
+The two rows become `[11, 22, 33]` and `[14, 25, 36]`.
+
+Expected output:
+
+```text
+Input shape [2, 3]
+Bias shape [3]
+Output shape [2, 3]
+Broadcast check passed
+```
+
+The assertion compares the six result values against the hand-computed matrix.
+No tensor-engine changes or training are needed.
+
 ## 4. Run the trained network on a single pair
 
 Choose an unused filename for the checkpoint. The following commands use `weights.json` in the current directory.
