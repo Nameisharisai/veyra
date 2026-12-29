@@ -46,6 +46,15 @@ class ExampleTests(unittest.TestCase):
                 loss = np.logaddexp(0, -margins).mean()
                 self.assertLess(loss, 0.04)
 
+    def test_bias_broadcasts_across_batch(self):
+        _, lines = execute("broadcast.vey")
+        self.assertEqual(lines, [
+            "Input shape [2, 3]",
+            "Bias shape [3]",
+            "Output shape [2, 3]",
+            "Broadcast check passed",
+        ])
+
     def test_prediction_uses_saved_weights(self):
         _, untrained = execute("predict.vey")
         self.assertAlmostEqual(float(untrained[0].split()[-1]), 0.5)
