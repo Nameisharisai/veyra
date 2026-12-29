@@ -1,0 +1,11 @@
+# Add the same three-feature bias to every row in a batch.
+let batch = [[1, 2, 3], [4, 5, 6]]
+let bias = [10, 20, 30]
+let shifted = batch + bias
+
+print("Input shape", shape(batch))
+print("Bias shape", shape(bias))
+print("Output shape", shape(shifted))
+let expected = [[11, 22, 33], [14, 25, 36]]
+assert(mse(shifted, expected) == 0, "Broadcast result differs from expected")
+print("Broadcast check passed")
